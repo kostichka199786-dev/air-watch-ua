@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101820">
+<title>Air Watch UA</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101820;color:#eaf0f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:17px 18px 12px;background:#17232d;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293b48}
+h1{font-size:20px;margin:0;letter-spacing:.4px}.sub{font-size:11px;color:#8fa5b5;margin-top:4px}
+.pill{font-size:11px;padding:7px 10px;border-radius:18px;background:#253844;color:#9cc9e3}
+main{padding:12px;max-width:800px;margin:auto}.status{background:#1b2b36;border:1px solid #2c414f;border-radius:13px;padding:13px;margin-bottom:12px}
+.status strong{display:block;font-size:15px}.status p{font-size:12px;color:#a8bac6;margin:7px 0 0;line-height:1.5}
+#map{height:53vh;min-height:310px;border-radius:14px;overflow:hidden;border:1px solid #304452}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+a.btn,button{display:block;text-align:center;text-decoration:none;background:#243744;color:#eaf0f5;padding:13px 10px;border:1px solid #38505f;border-radius:10px;font-weight:600;font-size:13px}
+a.primary{background:#b53c35;border-color:#c85049}footer{font-size:11px;color:#8297a6;line-height:1.5;padding:5px 3px 20px}
+.leaflet-container{background:#17242d}.leaflet-control-attribution{font-size:9px!important}
+</style>
+</head>
+<body>
+<header><div><h1>◉ AIR WATCH UA</h1><div class="sub">Мониторинг воздушной обстановки · публичные источники</div></div><div class="pill">BETA / LIVE LINKS</div></header>
+<main>
+<div class="status"><strong>⚠️ Не является радаром</strong><p>Приложение показывает карту и ссылки на публичные сообщения об угрозах. Точные координаты, траектории и наличие конкретного дрона оно не определяет.</p></div>
+<div id="map"></div>
+<div class="buttons">
+<a class="btn primary" href="https://alerts.in.ua/" target="_blank">Карта тревог Украины ↗</a>
+<a class="btn" href="https://map.ukrainealarm.com/" target="_blank">Официальная карта ↗</a>
+<a class="btn" href="https://t.me/air_alert_ua" target="_blank">Оповещения в Telegram ↗</a>
+<a class="btn" href="https://www.ukrainealarm.com/" target="_blank">Повітряна тривога ↗</a>
+</div>
+<footer>Для безопасности ориентируйся на официальные тревоги и указания местных властей. Не используй непроверенные сообщения о местоположении воздушных целей для принятия рискованных решений. Карта требует подключения к интернету.</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map',{zoomControl:true}).setView([48.7,31.2],6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+L.marker([46.3,30.7]).addTo(map).bindPopup('Одесская область<br>Открой публичную карту тревог для актуального статуса.');
+L.marker([50.45,30.52]).addTo(map).bindPopup('Киев<br>Публичные данные — без точного трекинга воздушных целей.');
+L.marker([49.84,24.03]).addTo(map).bindPopup('Львов');
+L.marker([48.92,24.71]).addTo(map).bindPopup('Ивано-Франковск');
+</script>
+</body></html>
